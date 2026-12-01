@@ -173,6 +173,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   Docker and ran in CI only. The example READMEs' stack tables, stale
   since Spring Boot 4.0.5 and Kotlin 2.3.20, match the builds again.
 
+- Dependency batch 2026-12-01 (examples only, no change to the
+  stdlib-only root module): Ktor 3.6.2 in `kotlin-ktor-koog` (bugfix and
+  security release; it also reverts the kotlinx-datetime compat artifact
+  3.6.0 pulled in), and the README stack table follows. In
+  `ts-frontend-first`: Vite 8.4.0, typescript-eslint 8.74.0 (still peers
+  TypeScript `<6.1.0`, so the TypeScript 7 ignore rule stays),
+  @types/node 26.6.11 and @types/react 19.3.3. Vite 8.4 deprecates
+  `css.devSourcemap` and `--configLoader=runner`; the example uses
+  neither, and `npm ci && npm run build` passes locally. The Kotlin
+  example needs the httptape-jvm snapshot and Docker, so it ran in CI
+  only.
+
 ## [0.14.0] - 2026-08-05
 
 ### Module path change (breaking -- first release under the new org)
