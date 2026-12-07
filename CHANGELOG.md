@@ -185,6 +185,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   example needs the httptape-jvm snapshot and Docker, so it ran in CI
   only.
 
+- Dependency batch 2026-12-07 (examples only, no change to the
+  stdlib-only root module): Kotlin 2.5.0 and Gradle 9.9.3 in
+  `kotlin-ktor-koog`, and the README stack table follows. Kotlin 2.5.0's
+  changes are in the Analysis API, compiler and tooling dependencies; the
+  example compiles with no new warnings in CI and its tests pass there.
+  `./gradlew wrapper --gradle-version 9.9.3` leaves the wrapper jar and
+  scripts unchanged. In `ts-frontend-first`: Vite 8.4.1,
+  @vitejs/plugin-react 6.3.1 (fixes HMR under Vite 8.4's
+  `server.fs.strict: 'extended'`, which the example does not set),
+  ESLint 10.16.0 and globals 17.15.0. `npm ci && npm run build` passes
+  locally on Node 26.8.2.
+
 ## [0.14.0] - 2026-08-05
 
 ### Module path change (breaking -- first release under the new org)
