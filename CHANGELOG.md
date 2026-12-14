@@ -197,6 +197,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   ESLint 10.16.0 and globals 17.15.0. `npm ci && npm run build` passes
   locally on Node 26.8.2.
 
+- Dependency batch 2026-12-14 (examples and CI only, no change to the
+  stdlib-only root module): github/codeql-action/upload-sarif 4.39.6
+  (no user-facing changes; pinned SHA checked against the tag); Gradle
+  9.9.4 in `kotlin-ktor-koog` (wrapper jar matches Gradle's published
+  SHA-256, which is unchanged since 9.9.1; the README stack table
+  follows); Maven 3.10.3 in `java-spring-boot` (regression fixes,
+  Resolver 2.0.27). In
+  `ts-frontend-first`: Vite 8.4.2, typescript-eslint 8.75.0 (still peers
+  TypeScript `<6.1.0`, so the TypeScript 7 ignore rule stays) and
+  @types/node 26.6.12. `npm ci && npm run build` passes locally on Node
+  26.8.2; the JVM examples were built in CI only. Every floating action
+  tag and pinned action SHA is already at its latest release.
+
 ## [0.14.0] - 2026-08-05
 
 ### Module path change (breaking -- first release under the new org)
