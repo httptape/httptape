@@ -210,6 +210,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   26.8.2; the JVM examples were built in CI only. Every floating action
   tag and pinned action SHA is already at its latest release.
 
+- Dependency batch 2026-12-16 (CI only): github/codeql-action/upload-sarif
+  4.39.7 (pinned SHA checked against the tag). The release fixes
+  GHSA-r4rr-x8p7-qv2x, a token exposure in `codeql-action/init`; the
+  Scorecard workflow uses only `upload-sarif`, whose `action.yml` is
+  unchanged, so it was not exposed. Released after the 2026-12-14 batch,
+  so Dependabot had not proposed it yet. Every other action tag, pinned
+  SHA, Docker base image and direct Go dependency is already at its
+  latest release.
+
 ## [0.14.0] - 2026-08-05
 
 ### Module path change (breaking -- first release under the new org)
