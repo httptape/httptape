@@ -219,6 +219,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   SHA, Docker base image and direct Go dependency is already at its
   latest release.
 
+- Dependency batch 2026-12-20 (examples only, no change to the
+  stdlib-only root module). In `kotlin-ktor-koog`: Ktor 3.6.3 (bug fixes,
+  including SSE reconnection stopping when the collector is cancelled),
+  logback 1.6.10 (Kryo encoder and decoder only, not used here) and
+  Kotest 6.3.0. Kotest 6.3 changes the `config(...)` JVM signatures, so
+  extensions built against 6.2 may need recompiling; the httptape-jvm SDK
+  on main already builds against 6.3.0. Its concurrent execution is now
+  multi-threaded, but the example's one spec runs sequentially. In
+  `java-spring-boot`: Spring Boot 4.2.1 (gRPC reflection is now off by
+  default; the example has no gRPC) and Spring AI 2.1.1. In
+  `ts-frontend-first`: Vite 8.4.4, ESLint 10.17.0, typescript-eslint
+  8.76.0 and @types/react 19.3.4; `npm audit fix` moves the dev-only
+  cross-spawn to 7.1.2 (critical, Windows command injection) and
+  minimatch to 11.0.19, leaving no findings. The README stack tables
+  follow, including Testcontainers 2.0.5 from the SDK. The JVM examples
+  need Docker and were built in CI only. Rejected: TypeScript 7.1.2
+  (typescript-eslint 8.76.0 still peers `<6.1.0`, so the ignore rule
+  stays) and Koog 1.4.0 (`koog-ktor` is published only as `1.4.0-beta`).
+  Go 1.28 is still a release candidate.
+
 ## [0.14.0] - 2026-08-05
 
 ### Module path change (breaking -- first release under the new org)
