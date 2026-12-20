@@ -98,8 +98,8 @@ IDE users: open [`api.http`](./api.http) — IntelliJ's HTTP Client (and VS Code
 | | |
 |---|---|
 | Java | 25 (LTS), virtual threads enabled |
-| Spring Boot | 4.2.0, BOM-based dependency management (no `spring-boot-starter-parent`) |
-| Spring AI | 2.1.0 (OpenAI client) |
+| Spring Boot | 4.2.1, BOM-based dependency management (no `spring-boot-starter-parent`) |
+| Spring AI | 2.1.1 (OpenAI client) |
 | HTTP client | Spring's modern blocking `RestClient` |
 | httptape-jvm SDK | 0.1.0-SNAPSHOT (httptape-testcontainers) |
 | Tests | JUnit 5 + Testcontainers (single shared container) |
