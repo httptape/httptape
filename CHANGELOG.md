@@ -239,6 +239,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   stays) and Koog 1.4.0 (`koog-ktor` is published only as `1.4.0-beta`).
   Go 1.28 is still a release candidate.
 
+- Dependency batch 2026-12-22 (examples only, no change to the
+  stdlib-only root module): Vite 8.4.5 (mostly bug fixes),
+  typescript-eslint 8.77.0 (its new rules are not enabled here; still
+  peers TypeScript `<6.1.0`, so the TypeScript 7 ignore rule stays) and
+  globals 17.15.1 (rebuild of 17.15.0, which shipped without its
+  generated files) in `ts-frontend-first`. `npm ci && npm run build`
+  passes locally and `npm audit` reports no findings. The Compose sample
+  in `llms-full.txt` moves from Node 20 to 26, matching
+  `docs/ui-first-dev.md`. Not bumped: mkdocs-material, still pinned to
+  `9.5.*` in the docs workflow, because the docs build could not be
+  verified in this run and no PR check covers it.
+
 ## [0.14.0] - 2026-08-05
 
 ### Module path change (breaking -- first release under the new org)
