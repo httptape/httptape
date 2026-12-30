@@ -251,6 +251,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `9.5.*` in the docs workflow, because the docs build could not be
   verified in this run and no PR check covers it.
 
+- Dependency batch 2026-12-30 (examples only, no change to the
+  stdlib-only root module): Maven Wrapper 3.4.0 in `java-spring-boot`.
+  `mvnw` now installs Maven through an embedded Java program instead of
+  curl and unzip, so the first run needs a JDK rather than a JRE; the
+  README already requires JDK 25 and the Dockerfile builds on
+  `eclipse-temurin:25-jdk`. The removed wrapper types, properties and
+  `MAVEN_CONFIG` are not used here. The installer source embedded in
+  `mvnw` was checked against the upstream tag; the example was built in
+  CI only. In `ts-frontend-first`: Vite 8.4.6 (bug fixes, rolldown
+  1.6.0), `@vitejs/plugin-react` 6.4.0 (an opt-in React Compiler option,
+  unused here) and typescript-eslint 8.79.0 (new rules are not enabled
+  here). `npm audit fix` moves the dev-only minimatch to 11.0.31
+  (GHSA-p9q2-3w37-w9wr, moderate), leaving no findings.
+  `npm ci && npm run build` passes locally. TypeScript stays on 6.0:
+  typescript-eslint 8.79.0 adds TypeScript 7.1 support but still declares
+  peer `<6.1.0`. mkdocs-material stays on `9.5.*`: the docs build still
+  could not be verified.
+
 ## [0.14.0] - 2026-08-05
 
 ### Module path change (breaking -- first release under the new org)
