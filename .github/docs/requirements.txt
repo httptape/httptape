@@ -1,0 +1,5 @@
+# Docs toolchain for .github/workflows/docs.yml, tracked by Dependabot.
+# Kept out of docs/ so MkDocs does not publish it as a site asset.
+mkdocs-material==9.8.3
+mkdocs-minify-plugin==0.8.0
+pymdown-extensions==14.1

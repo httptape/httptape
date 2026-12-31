@@ -269,6 +269,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   peer `<6.1.0`. mkdocs-material stays on `9.5.*`: the docs build still
   could not be verified.
 
+- Dependency batch 2026-12-31 (docs site only): mkdocs-material 9.5.50 to
+  9.8.3, which fixes a DOM-based XSS in search suggestions (9.7.7); the
+  site enables `search.suggest`. 9.8 needs Python 3.11, the workflow runs
+  3.12. The site has no theme overrides and enables only the search and
+  minify plugins, so the privacy plugin fix (9.8.2) does not apply.
+  pymdown-extensions, previously unpinned, is pinned at 14.1. The docs
+  were built in CI only. The versions move from an inline
+  `pip install` to `.github/docs/requirements.txt`, which Dependabot now
+  tracks, and the docs workflow runs `mkdocs build --strict` on pull
+  requests without deploying. Material for MkDocs reaches end of life on
+  2027-05-05. Every other direct dependency is at its latest usable
+  release; TypeScript stays on 6.0 (typescript-eslint 8.79.0 still peers
+  `<6.1.0`).
+
 ## [0.14.0] - 2026-08-05
 
 ### Module path change (breaking -- first release under the new org)
