@@ -7,6 +7,7 @@
 #   - GitHub Actions used by repo workflows.
 #   - Docker base images (root Dockerfile + per-example Dockerfiles).
 #   - npm dependencies in JS/TS examples.
+#   - Python packages that build the docs site.
 #
 # Grouping policy:
 #   - Minor + patch updates per ecosystem are batched into a single PR
@@ -76,6 +77,23 @@ updates:
     labels:
       - "dependencies"
       - "github-actions"
+    groups:
+      minor-and-patch:
+        applies-to: version-updates
+        update-types:
+          - "minor"
+          - "patch"
+
+  # ----- Docs toolchain (MkDocs, installed by docs.yml) -----
+  - package-ecosystem: "pip"
+    directory: "/.github/docs"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Etc/UTC"
+    labels:
+      - "dependencies"
     groups:
       minor-and-patch:
         applies-to: version-updates
