@@ -283,6 +283,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   release; TypeScript stays on 6.0 (typescript-eslint 8.79.0 still peers
   `<6.1.0`).
 
+- Dependency batch 2027-01-02 (examples only, no change to the
+  stdlib-only root module): Maven Wrapper 3.4.1 in `java-spring-boot`.
+  The installer no longer follows redirects from HTTPS to HTTP, sends
+  credentials only to the original scheme, host and port (or its HTTPS
+  upgrade), and keeps passwords and signed query strings out of its
+  output. `MAVEN_REPO_CENTRAL` now replaces the Maven Central URL when
+  `MVNW_REPOURL` is unset; the example sets neither. The wrapper was
+  regenerated with `maven-wrapper-plugin`, and the installer embedded in
+  `mvnw` and `mvnw.cmd` matches the upstream tag. The example was built
+  in CI only. Not bumped: TypeScript 7.1.2 (typescript-eslint 8.79.0
+  still peers `<6.1.0`) and Koog (`koog-ktor` 1.x is still beta only).
+
 ## [0.14.0] - 2026-08-05
 
 ### Module path change (breaking -- first release under the new org)
